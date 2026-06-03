@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WA Scheduler</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 280px;
+      font-family: 'Segoe UI', -apple-system, sans-serif;
+      background: #111b21;
+      color: #e9edef;
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+      padding: 18px 16px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -20px; right: -20px;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+    .header-logo {
+      font-size: 26px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .header-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+    .header-sub {
+      font-size: 11px;
+      color: rgba(255,255,255,0.75);
+      margin-top: 2px;
+    }
+
+    .content { padding: 16px; }
+
+    .status-card {
+      background: #1f2c34;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      border: 1px solid #2a3942;
+    }
+    .status-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #8696a0;
+      margin-bottom: 8px;
+    }
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #8696a0;
+      flex-shrink: 0;
+      transition: all 0.3s;
+    }
+    .status-dot.active {
+      background: #25d366;
+      box-shadow: 0 0 0 3px rgba(37,211,102,0.2);
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 3px rgba(37,211,102,0.2); }
+      50% { box-shadow: 0 0 0 6px rgba(37,211,102,0.08); }
+    }
+    .status-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #e9edef;
+    }
+    .status-time {
+      font-size: 11px;
+      color: #8696a0;
+      margin-top: 4px;
+      margin-left: 16px;
+      font-family: 'Courier New', monospace;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .info-card {
+      background: #1f2c34;
+      border-radius: 12px;
+      padding: 11px;
+      border: 1px solid #2a3942;
+      text-align: center;
+    }
+    .info-card-icon { font-size: 18px; margin-bottom: 4px; }
+    .info-card-val { font-size: 14px; font-weight: 800; color: #25d366; }
+    .info-card-lbl { font-size: 10px; color: #8696a0; margin-top: 1px; }
+
+    .btn-open {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s;
+      letter-spacing: 0.01em;
+    }
+    .btn-open:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .footer {
+      text-align: center;
+      padding: 10px 16px 14px;
+      font-size: 10px;
+      color: #3b4a54;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="header-logo">⏰</span>
+    <div class="header-title">WA Scheduler</div>
+    <div class="header-sub">Jadwalkan pesan WhatsApp Web</div>
+  </div>
+
+  <div class="content">
+    <div class="status-card">
+      <div class="status-label">Status</div>
+      <div class="status-row">
+        <div class="status-dot" id="statusDot"></div>
+        <div class="status-text" id="statusText">Tidak ada jadwal aktif</div>
+      </div>
+      <div class="status-time" id="statusTime"></div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-card-icon">📤</div>
+        <div class="info-card-val" id="totalSent">0</div>
+        <div class="info-card-lbl">Terkirim sesi ini</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">⏱️</div>
+        <div class="info-card-val" id="countdown">—</div>
+        <div class="info-card-lbl">Countdown</div>
+      </div>
+    </div>
+
+    <button class="btn-open" id="btnOpen">
+      <span>🟢</span> Buka WhatsApp Web
+    </button>
+  </div>
+
+  <div class="footer">Klik ⏰ Jadwalkan di area chat untuk menjadwalkan</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

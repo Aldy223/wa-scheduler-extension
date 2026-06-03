@@ -1,0 +1,251 @@
+/* ===== WA Scheduler Extension Styles ===== */
+
+#was-root {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+  position: relative;
+}
+
+.was-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ccc;
+  transition: background 0.3s;
+  flex-shrink: 0;
+}
+.was-indicator--active {
+  background: #25d366;
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.25);
+  animation: was-pulse 1.5s infinite;
+}
+@keyframes was-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.25); }
+  50% { box-shadow: 0 0 0 6px rgba(37, 211, 102, 0.1); }
+}
+
+.was-btn-main {
+  font-size: 13px;
+  padding: 7px 13px;
+  background: #25d366;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  font-family: inherit;
+  transition: all 0.2s;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  letter-spacing: 0.01em;
+}
+.was-btn-main:hover:not(:disabled) {
+  background: #20bd5a;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(37, 211, 102, 0.35);
+}
+.was-btn-main:active:not(:disabled) { transform: translateY(0); }
+.was-btn-main--active {
+  background: #128c7e !important;
+}
+.was-btn-main:disabled { opacity: 0.7; cursor: not-allowed; }
+
+.was-btn-cancel {
+  font-size: 12px;
+  padding: 6px 10px;
+  background: rgba(220, 53, 69, 0.1);
+  color: #dc3545;
+  border: 1.5px solid rgba(220, 53, 69, 0.3);
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  font-family: inherit;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+}
+.was-btn-cancel:hover {
+  background: #dc3545;
+  color: #fff;
+  border-color: #dc3545;
+}
+
+.was-badge {
+  font-size: 11px;
+  color: #128c7e;
+  font-weight: 700;
+  background: rgba(18, 140, 126, 0.1);
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  letter-spacing: 0.03em;
+  border: 1px solid rgba(18, 140, 126, 0.2);
+}
+
+/* ===== Toast ===== */
+.was-toast {
+  position: fixed;
+  bottom: 80px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  font-family: inherit;
+  z-index: 99999;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  max-width: 320px;
+  pointer-events: none;
+}
+.was-toast--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.was-toast--success { background: #1a1a2e; color: #e0ffe0; border: 1px solid #25d366; }
+.was-toast--error { background: #1a1a2e; color: #ffe0e0; border: 1px solid #dc3545; }
+.was-toast--info { background: #1a1a2e; color: #e0f0ff; border: 1px solid #4a9fd4; }
+.was-toast-icon { font-size: 16px; flex-shrink: 0; }
+
+/* ===== Modal ===== */
+.was-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 99998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.was-modal-overlay--visible { opacity: 1; }
+
+.was-modal {
+  background: #fff;
+  border-radius: 20px;
+  padding: 0;
+  width: 340px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  overflow: hidden;
+  transform: scale(0.95) translateY(10px);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.was-modal-overlay--visible .was-modal { transform: scale(1) translateY(0); }
+
+.was-modal-header {
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  padding: 20px 20px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+.was-modal-icon { font-size: 22px; }
+.was-modal-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  font-family: inherit;
+  flex: 1;
+}
+.was-modal-close {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  color: #fff;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  font-family: inherit;
+}
+.was-modal-close:hover { background: rgba(255,255,255,0.35); }
+
+.was-modal-body {
+  padding: 24px 22px 16px;
+}
+.was-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  font-family: inherit;
+}
+.was-time-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  border: 2px solid #e5e5e5;
+  border-radius: 12px;
+  outline: none;
+  color: #1a1a1a;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  letter-spacing: 0.05em;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+  cursor: pointer;
+}
+.was-time-input:focus { border-color: #25d366; box-shadow: 0 0 0 3px rgba(37,211,102,0.12); }
+
+.was-modal-hint {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: #888;
+  font-family: inherit;
+  line-height: 1.5;
+}
+.was-modal-hint strong { color: #128c7e; }
+
+.was-modal-footer {
+  padding: 0 22px 22px;
+  display: flex;
+  gap: 10px;
+}
+.was-btn {
+  flex: 1;
+  padding: 11px;
+  border-radius: 12px;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.was-btn--cancel { background: #f5f5f5; color: #666; }
+.was-btn--cancel:hover { background: #ebebeb; }
+.was-btn--confirm { background: linear-gradient(135deg, #25d366, #128c7e); color: #fff; }
+.was-btn--confirm:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35); }
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .was-modal { background: #202c33; }
+  .was-modal-title, .was-label { color: inherit; }
+  .was-label { color: #aaa; }
+  .was-time-input { background: #2a3942; border-color: #3b4a54; color: #e9edef; }
+  .was-time-input:focus { border-color: #25d366; }
+  .was-modal-hint { color: #aaa; }
+  .was-btn--cancel { background: #2a3942; color: #aaa; }
+  .was-btn--cancel:hover { background: #374951; }
+}
